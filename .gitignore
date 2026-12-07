@@ -20,7 +20,6 @@ build/
 
 # Arduino build output
 *.elf
-*.hex
 
 # generated calibration backups
 *.bak
