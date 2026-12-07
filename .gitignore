@@ -1,0 +1,30 @@
+# Node
+node_modules/
+
+# logs
+*.log
+
+# environment
+.env
+
+# VS Code
+.vscode/settings.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# build folders
+dist/
+build/
+
+# Arduino build output
+*.elf
+*.hex
+
+# generated calibration backups
+*.bak
+
+# micro:bit build outputs
+*.hex
+*.uf2
