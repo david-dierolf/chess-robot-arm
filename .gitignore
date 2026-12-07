@@ -26,5 +26,4 @@ build/
 *.bak
 
 # micro:bit build outputs
-*.hex
 *.uf2
