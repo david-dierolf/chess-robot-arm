@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Robot Controller</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 24px auto; padding: 0 16px; color: #222; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    button { padding: 8px 14px; font-size: 14px; cursor: pointer; border: 1px solid #bbb; border-radius: 6px; background: #f8f9fa; }
+    button:hover:not(:disabled) { background: #e9ecef; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.listening { background: #ffe3e3; border-color: #fa5252; color: #c92a2a; }
+    input[type="text"] { flex: 1; min-width: 220px; padding: 8px; font-size: 15px; border: 1px solid #bbb; border-radius: 6px; }
+    #status { font-weight: 600; margin-bottom: 12px; }
+    .layout { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; margin-top: 16px; }
+    #board { display: grid; grid-template-columns: repeat(8, 36px); border: 2px solid #333; user-select: none; }
+    .sq { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 11px; cursor: pointer; position: relative; }
+    .sq.light { background: #f0d9b5; }
+    .sq.dark { background: #b58863; color: #fff; }
+    .sq .label { position: absolute; top: 1px; left: 2px; font-size: 9px; opacity: 0.7; }
+    .piece { width: 22px; height: 22px; border-radius: 50%; background: #222; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+    #log { background: #1e1e1e; color: #d4d4d4; font-family: monospace; font-size: 12px; padding: 10px; height: 288px; overflow-y: auto; border-radius: 6px; white-space: pre-wrap; margin: 0; }
+    .help-box { margin-top: 20px; padding: 14px 18px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; line-height: 1.5; }
+    .help-box h3 { margin: 0 0 8px 0; font-size: 15px; }
+    .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .help-box code { background: #e9ecef; padding: 1px 5px; border-radius: 4px; font-family: monospace; }
+    .help-box ul { margin: 4px 0 0 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <h2>Chess Robot Controller</h2>
+
+  <div class="row">
+    <button id="connectBtn">Connect micro:bit</button>
+    <button id="homeBtn">HOME</button>
+    <button id="resetBoardBtn">Reset Board</button>
+    <span id="status">Status: Disconnected</span>
+  </div>
+
+  <div class="row">
+    <input type="text" id="textInput" placeholder='Say or type "Move E2 E4" or "Move Echo 2 Echo 4"' />
+    <button id="sendBtn" disabled>Send</button>
+    <button id="dictateBtn">🎙️ Start Voice</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div id="board"></div>
+      <small style="color:#666;">Click any square: Empty → White → Black</small>
+    </div>
+    <pre id="log">--- Ready ---</pre>
+  </div>
+
+  <div class="help-box">
+    <h3>Quick Start &amp; Command Reference</h3>
+    <div class="help-grid">
+      <div>
+        <strong>Chess Moves &amp; Board</strong>
+        <ul>
+          <li><code>Move E2 E4</code> (or <code>Move E2 to E4</code>) — Moves piece; auto-captures if occupied</li>
+          <li><code>Go to E5</code> (or <code>Goto E5</code>) — Lifts and hovers over square</li>
+          <li><code>Reset Board</code> — Resets tracked pieces to starting ranks</li>
+          <li><strong>Board Click:</strong> Cycles square between Empty, White, and Black</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Hardware &amp; Voice Controls</strong>
+        <ul>
+          <li><code>Home</code> — Parks arm in home position</li>
+          <li><code>Lift Up</code> / <code>Lift Down</code> — Raises or lowers Z-axis</li>
+          <li><code>Magnet On</code> / <code>Magnet Off</code> — Toggles electromagnet</li>
+          <li><strong>NATO Alphabet:</strong> Supports <em>Alpha, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
